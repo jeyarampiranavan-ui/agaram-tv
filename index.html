@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agaram TV Live</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: #000;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .player-container {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16/9;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+    }
+    .logo-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 100px;
+      max-width: 20%;
+      opacity: 0.85;
+    }
+    .live-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: red;
+      color: white;
+      padding: 6px 14px;
+      font-weight: bold;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+    .fallback-link {
+      margin-top: 20px;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .fallback-link a {
+      color: #9147ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .fallback-link a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .logo-overlay { width: 70px; }
+      .live-badge { font-size: 0.8rem; padding: 4px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Agaram TV Live</h1>
+
+  <div class="player-container">
+    <!-- Twitch Embed -->
+    <iframe
+      src="https://player.twitch.tv/?channel=tv_agaram&parent=yourdomain.com&autoplay=true&muted=true"
+      allowfullscreen
+      allow="autoplay"
+    ></iframe>
+
+    <!-- Logo Overlay -->
+    <img src="logo.png" alt="Agaram TV Logo" class="logo-overlay">
+
+    <!-- Live Badge -->
+    <div class="live-badge">LIVE</div>
+  </div>
+
+  <!-- Fallback Manual Link -->
+  <div class="fallback-link">
+    If stream not working, <a href="https://www.twitch.tv/tv_agaram" target="_blank">open Twitch Live</a>
+  </div>
+
+</body>
+</html>
